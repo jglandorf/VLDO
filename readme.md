@@ -60,7 +60,7 @@ The PCB is designed for 14 AWG solid wire. To fit 14 AWG solid wire into a PP45 
 <img src="images/PP15_with_14AWG_wire_soldered_to_PCB.jpg" alt="14 AWG Wire soldered into PCB" height="50%" >  
 
 ### Thermal Test  
-Although the [QMX+](https://qrp-labs.com/qmxp.html) is specified to consume slightly less than 1 amp at 12 volts, the VLDO prototype was tested with a [WEL-3005 30W constant-current load tester](https://www.hackster.io/john-bradnam/30w-constant-current-load-65ecdd) at 2.5A.  
+Although the [QMX+](https://qrp-labs.com/qmxp.html) is specified to consume slightly less than 1 amp at 12 volts, the VLDO prototype was tested with a [WEL-3005 30W constant-current load tester](https://www.hackster.io/john-bradnam/30w-constant-current-load-65ecdd) at 2.5A-- powered from a Hammatek [HM305](http://www.hanmatek.cn/en/index.php?s=/Show/index/cid/14/id/12.html).  
 When using parts from AliExpress or of unknown pedigree, it is recommended that VLDO operating conditions do not exceed those normally expected for the QMX+; i.e., 1A@2 minutes (TX) / 0.1A@2 minutes (RX).   
 
 Vin=13.24, Vout=12V (nominal)  
@@ -69,7 +69,8 @@ Q3/Q4=MMBT2222A
 U3=ME6203-5.0  
 M1=IRF4905S (TO-263), __no heatsink__   
 
-Temperature measured with a Cen-Tech 69465 infrared pyrometer aimed at M1's black marked surface, dist= 0.75", or at the bottom of the PCB directly under M1 at a distance of 0.75".  
+Temperature measured with a Cen-Tech 69465 infrared pyrometer aimed at M1's black marked surface, 
+dist= 0.75", or at the bottom of the PCB directly under M1 at a distance of 0.75".  
 
 | Time, seconds | T (deg C), M1 top | T (deg C) PCB bottom |
 | ------------- | ----------------- | --------------- |  
@@ -87,7 +88,7 @@ Temperature measured with a Cen-Tech 69465 infrared pyrometer aimed at M1's blac
 Rds(on) Measurement  
 The IRF4905S's "ON" resistance, Rds(on), was measured with a 
 [WEL-3005](https://www.hackster.io/john-bradnam/30w-constant-current-load-65ecdd) load tester 
-and a UT161E multimeter.  For each constant-current test of Id below, current was only turned 
+and a UT161E multimeter.  VLDO input power is from a Hammatek [HM305](http://www.hanmatek.cn/en/index.php?s=/Show/index/cid/14/id/12.html).  For each constant-current test of Id below, current was only turned 
 on for 3-4 seconds-- long enough to measure one parameter, but short enough to avoid significantly
 heating the device. Power was supplied with a 9Ah LiFePo battery, nominal 12V output.
 
@@ -95,8 +96,8 @@ Device: IRF4905S from [this AliExpress vendor](https://www.aliexpress.us/item/32
 Rds(on) = Vds / Id  
 
 | Vin, V |  Id, A | Vds, V | Vout, V | Rds(on)†, Ω |  
-| --- | --- | --- | ---- | --- |  
-| 13.33 | 0.00 | 1.13 | 12.16 | --- |  
+|  ---  |  --- |  --- |  ---  |  --- |  
+| 13.33‡| 0.00 | 1.13 | 12.16 |  --- |  
 | 13.28 | 0.50 | 1.12 | 12.13 | 2.24 |  
 | 13.29 | 1.00 | 1.10 | 12.13 | 1.10 |  
 | 13.20 | 1.50 | 1.06 | 12.12 | 0.71 |  
@@ -104,10 +105,52 @@ Rds(on) = Vds / Id
 | 13.11 | 2.50 | 0.96 | 12.11 | 0.38 |  
 
 †Rds(on) is calculated; other table values are measured.
+‡WEL-3005 voltage setpoint
 
 At 2 amps, the LTSpice [simulation](design/vldo_nd6t1.asc) reports an Rds(on) value of ~21.6mΩ.  The OEM's IRF4905S [datasheet](datasheets/MOSFET_P-Channel-irf4905s-datasheet-en_Infineon.pdf) says it should be ~20mΩ @Vgs = -10V, Id = -42A.
 <img src="design/VLDO_LTSpice_simulation.png" alt="LTSpice simulation" height="50%" >  
 
+[IRF4905L](https://www.mouser.com/ProductDetail/Infineon-Technologies/IRF4905LPBF?qs=2r01AXMCG3Pj0GyUF3rZ7A%3D%3D), [datasheet](https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf4905s-datasheet-en.pdf), 
+ from Mouser (i.e., 'genuine').  No heatsink on PCB or on the IRF4905L.
+Rds(on) = Vds / Id  
+
+| Vin, V |  Id, A | Vds, V | Vout, V | Rds(on)†, Ω |  
+|  ---  |  --- |  --- |  ---  |  --- |  
+|  Vin  |   Id |  Vds |  Vo   |  Rds |  
+| 13.33‡| 0.00 | 1.31 | 12.03 |  --- |  
+| 13.31 | 0.50 | 1.29 | 12.01 | 2.62 |  
+| 13.29 | 1.00 | 1.27 | 12.02 | 1.27 |  
+| 13.27 | 1.50 | 1.25 | 12.02 | 0.83 |  
+| 13.25 | 2.00 | 1.22 | 12.03 | 0.61 |  
+| 13.23 | 2.50 | 1.19 | 12.03 | 0.48 |  
+
+†Rds(on) is calculated; other table values are measured.
+‡WEL-3005 voltage setpoint; current limit is 3A
+
+IRF4905L Rds-on test setup  
+<img src="images/IRF4905_loadTest_PXL_20260129_212654794.RAW-01.COVER.jpg" alt="IRF4905L Rds-on test setup" height="300" >
+
+
+[SI2369DS-T1-BE3](https://www.mouser.com/ProductDetail/Vishay-Siliconix/SI2369DS-T1-BE3?qs=CiayqK2gdcIOn%252BvoBWrtBg%3D%3D&srsltid=AfmBOopFaKR8DY3DDuvKnWgyYi7B2HVvSPs1UI_gXruorNeapYC_9SSa), [datasheet](https://www.vishay.com/docs/62865/si2369d.pdf), from Mouser (i.e., 'genuine').  No heatsink on PCB or on the SI2369DS.
+Rds(on) = Vds / Id  
+Pd, W = Vds * Id 
+
+| Vin, V |  Id, A | Vds, V | Vout, V | Rds(on)†, Ω | °status | Pd, W | 
+|  ---  |  --- |  --- |  ---  |  --- |  ---  | --- |  
+|  Vin  |   Id |  Vds |  Vo   |  Rds |   °   | Pd, W | 
+| 13.33‡| 0.00 | 1.37 | 11.96 |  --- | ---   | ---   | 
+| 13.31 | 0.50 | 1.35 | 11.95 | 2.70 | ok    | 0.68  |
+| 13.30 | 0.60 | 1.35 | 11.95 | 2.25 | warm  | 0.81  |
+| 13.30 | 0.70 | 1.34 | 11.95 | 1.91 | warm  | 0.94  |
+| 13.29 | 0.80 | 1.33 | 11.96 | 1.66 | hot   | 1.06  |
+| 13.29 | 0.90 | 1.28 | 11.96 | 1.42 | hot!  | 1.12  |
+| 13.29 | 1.00 | 1.33 | 11.96 | 1.33 | hot!! | 1.33  |
+
+†Rds(on) is calculated; other table values are measured.
+‡WEL-3005 voltage setpoint; current limit is 3A
+
+SI2369DS Rds-on test setup  
+<img src="images/SI2369DS_PXL_20260129_215654586.RAW-01.jpg" alt="SI2369DS Rds-on test setup" height="300" >
 
 ### Vdo (dropout voltage) Measurement
 The IRF4905S's dropout voltage, was measured with a 
